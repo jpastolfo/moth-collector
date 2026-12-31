@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bu45io1cyskf3"]
+
+[ext_resource type="Texture2D" uid="uid://vljpgg6mpghn" path="res://Assets/Buildings/Walls/wall_connect_Walls_normal.png" id="1_g57qx"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("1_g57qx")

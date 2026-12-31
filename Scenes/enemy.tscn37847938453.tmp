@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://g8ua1fa8uq5p"]
+
+[ext_resource type="Script" uid="uid://b0q8ar210wm8o" path="res://Scripts/Components/Enemy/enemy_movement_component.gd" id="1_afpow"]
+[ext_resource type="Script" uid="uid://ctmelgny76lp5" path="res://Scripts/enemy.gd" id="1_ghaa6"]
+[ext_resource type="Script" uid="uid://df5ileu87fbps" path="res://Scripts/Components/General/health_component.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cci3aipl11k2s" path="res://Assets/monster.png" id="3_afpow"]
+[ext_resource type="Script" uid="uid://bra0uy31wlm7p" path="res://Scripts/States/state_machine.gd" id="4_287tu"]
+[ext_resource type="Script" uid="uid://c101kfmt0bdk3" path="res://Scripts/States/enemy_idle.gd" id="5_0830c"]
+[ext_resource type="Script" uid="uid://c2xuhejgeit8x" path="res://Scripts/States/enemy_wander.gd" id="6_ghaa6"]
+[ext_resource type="Script" uid="uid://5k344dj2blq3" path="res://Scripts/States/enemy_hurt.gd" id="8_auwsv"]
+[ext_resource type="Script" uid="uid://gx5kpa13labh" path="res://Scripts/States/enemy_defend.gd" id="11_56vhr"]
+[ext_resource type="Script" uid="uid://c45w7kiy47f44" path="res://Scripts/States/enemy_attention.gd" id="12_ta2yt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.45
+height = 1.8
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1488774571]
+script = ExtResource("1_ghaa6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1525776051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1942388900]
+script = ExtResource("2")
+max_health = 60.0
+
+[node name="EnemyMovementComponent" type="Node" parent="." unique_id=1085498915 node_paths=PackedStringArray("enemy")]
+script = ExtResource("1_afpow")
+enemy = NodePath("..")
+metadata/_custom_type_script = "uid://b0q8ar210wm8o"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=968781850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3770188, 0)
+pixel_size = 0.0625
+billboard = 1
+shaded = true
+texture_filter = 0
+texture = ExtResource("3_afpow")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=55245465]
+unique_name_in_owner = true
+path_desired_distance = 0.5
+avoidance_enabled = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=1269741465 node_paths=PackedStringArray("initial_state", "label")]
+script = ExtResource("4_287tu")
+initial_state = NodePath("Idle")
+label = NodePath("StateLabel")
+
+[node name="StateLabel" type="Label3D" parent="StateMachine" unique_id=1457882297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5991302, 0)
+billboard = 2
+font_size = 64
+outline_size = 5
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1449659323 node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_0830c")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://c101kfmt0bdk3"
+
+[node name="Wander" type="Node" parent="StateMachine" unique_id=794226629 node_paths=PackedStringArray("enemy")]
+script = ExtResource("6_ghaa6")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://c2xuhejgeit8x"
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=284574319 node_paths=PackedStringArray("enemy")]
+script = ExtResource("8_auwsv")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://5k344dj2blq3"
+
+[node name="Defend" type="Node" parent="StateMachine" unique_id=1439570105]
+script = ExtResource("11_56vhr")
+metadata/_custom_type_script = "uid://gx5kpa13labh"
+
+[node name="Attention" type="Node" parent="StateMachine" unique_id=1310522506]
+script = ExtResource("12_ta2yt")
+metadata/_custom_type_script = "uid://c45w7kiy47f44"
+
+[node name="VisualDetection" type="Area3D" parent="." unique_id=1787306688]

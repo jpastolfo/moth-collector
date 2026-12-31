@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://sw4qwjfpvnp7"]
+
+[ext_resource type="Script" uid="uid://0xa2pql11ukb" path="res://Scripts/camera_room.gd" id="1_uj218"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_a2si3"]
+
+[node name="WestCorridor" type="Node3D" unique_id=602126832 groups=["Rooms"]]
+script = ExtResource("1_uj218")
+
+[node name="CameraPath" type="Path3D" parent="." unique_id=56770750]
+
+[node name="CameraTrigger" type="Area3D" parent="." unique_id=2139357471]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraTrigger" unique_id=1734027203]
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=891878515 node_paths=PackedStringArray("follow_path")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+script = ExtResource("2_a2si3")
+follow_path = NodePath("../CameraPath")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
