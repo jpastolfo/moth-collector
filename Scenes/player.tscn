@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cowlsjrgvyxqa"]
 
 [ext_resource type="Script" uid="uid://bjq7iqj4wtwcb" path="res://Scripts/player.gd" id="1_6t5aa"]
-[ext_resource type="Texture2D" uid="uid://bfcgtmueone64" path="res://Assets/player.png" id="2_8erm5"]
 [ext_resource type="Script" uid="uid://duf8l1icw1vwp" path="res://Scripts/Components/Player/input_component.gd" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://b3ueuf7viqc80" path="res://Assets/Sprites/player.png" id="2_fkybt"]
 [ext_resource type="Script" uid="uid://bc1s0w6sibo4p" path="res://Scripts/Components/Player/movement_component.gd" id="4_vgqql"]
 [ext_resource type="Script" uid="uid://df5ileu87fbps" path="res://Scripts/Components/General/health_component.gd" id="5_fkybt"]
 
@@ -80,7 +80,7 @@ billboard = 2
 shaded = true
 alpha_cut = 2
 texture_filter = 0
-texture = ExtResource("2_8erm5")
+texture = ExtResource("2_fkybt")
 hframes = 7
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1565373741]
